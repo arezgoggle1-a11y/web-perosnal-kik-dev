@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Glass - Neural Interface Design</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="templatemo-neural-style.css" rel="stylesheet">
+
+<style>
+/* ===== ICON ANIMASI ===== */
+.menu-icon {
+    font-size: 28px;
+    display: inline-block;
+    margin-bottom: 6px;
+    transition: transform 0.6s ease, filter 0.6s ease;
+}
+.hero-stat-link:hover .menu-icon {
+    transform: rotate(12deg) scale(1.15);
+    filter: drop-shadow(0 0 8px rgba(255,255,255,0.6));
+}
+.hero-stat-link:hover {
+    transform: translateY(-6px);
+    transition: transform 0.4s ease;
+}
+
+/* ===== HERO MENU ===== */
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+.hero-stat {
+    background: rgba(255,255,255,0.08);
+    padding: 18px 22px;
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-align:center;
+    min-width:140px;
+    flex: 1 1 180px;
+}
+.hero-stat:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(255,255,255,0.25);
+}
+.menu-icon { display:block; }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+    .hero-stats { justify-content:center; gap:16px; }
+    .hero-stat { min-width:120px; }
+}
+
+/* ===== DARK/LIGHT MODE ===== */
+body.light-mode { background:#f5f5f5; color:#222; }
+body:not(.light-mode) { background-color: rgba(11,12,23,1); color:#fff; }
+.modal-content { background-color: rgba(27,28,42,0.95); }
+
+/* ===== HERO IMAGE ===== */
+.hero-top-image{
+    display:flex;
+    justify-content:center;
+    margin-bottom:20px;
+}
+.hero-top-image img{
+    width:100%;
+    max-width:260px;
+    animation: float 4s ease-in-out infinite;
+}
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+    100%{transform:translateY(0);}
+}
+
+/* ===== WELCOME DIVIDER ===== */
+.welcome-divider {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin:10px 0 30px;
+    opacity:0.8;
+}
+.welcome-divider span {
+    width:60px;
+    height:2px;
+    background:linear-gradient(90deg, transparent, #f3f3f3, transparent);
+    animation: slide 3s linear infinite;
+}
+@keyframes slide {
+    0% { transform:translateX(-20px); opacity:0.3; }
+    50% { opacity:1; }
+    100% { transform:translateX(20px); opacity:0.3; }
+}
+
+/* ===== FLOATING LIGHT DOT ===== */
+.light-dot {
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:rgba(255,255,255,0.5);
+    border-radius:50%;
+    animation: floatDot 6s ease-in-out infinite;
+}
+.light-dot:nth-child(1){top:20%;left:15%;}
+.light-dot:nth-child(2){top:60%;left:80%;animation-delay:2s;}
+.light-dot:nth-child(3){top:75%;left:30%;animation-delay:4s;}
+
+@keyframes floatDot {
+    0%{transform:translateY(0);opacity:0.4;}
+    50%{transform:translateY(-15px);opacity:0.8;}
+    100%{transform:translateY(0);opacity:0.4;}
+}
+
+/* ===== FOOTER KONTAK ===== */
+.site-footer {
+    margin-top: 70px;
+    padding: 24px 30px;
+    text-align: center;
+    backdrop-filter: blur(14px);
+    background: rgba(255,255,255,0.08);
+    border-radius: 18px;
+}
+
+.site-footer p {
+    margin-bottom: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.footer-links a {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    opacity: 0.85;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.footer-links a:hover {
+    transform: translateY(-4px);
+    opacity: 1;
+}
+
+.footer-links img {
+    width: 28px;
+    height: 28px;
+}
+
+
+
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="neural-background"></div>
+<div class="light-dot"></div>
+<div class="light-dot"></div>
+<div class="light-dot"></div>
+
+<div class="geometric-shapes">
+    <div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div>
+</div>
+
+<div class="neural-lines">
+    <div class="neural-line"></div><div class="neural-line"></div><div class="neural-line"></div>
+</div>
+
+<header class="glass">
+    <nav>
+        <a href="#home" class="logo">HALO</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <div class="hero-subtitle">SELAMAT DATANG</div>
+
+        <div class="welcome-divider">
+            <span></span>
+            <small>SELAMAT DATANG</small>
+            <span></span>
+        </div>
+
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <a href="tugas.html" class="hero-stat-link">
+                    <span class="menu-icon">📂</span>
+                    <span class="hero-stat-number">TUGAS</span>
+                    <span class="hero-stat-label">Pengumpulan</span>
+                </a>
+            </div>
+            <div class="hero-stat">
+                <a href="evaluasi.html" class="hero-stat-link">
+                    <span class="menu-icon">📊</span>
+                    <span class="hero-stat-number">EVALUASI & TARGET</span>
+                    <span class="hero-stat-label">Refleksi</span>
+                </a>
+            </div>
+            <div class="hero-stat">
+                <a href="motivasi.html" class="hero-stat-link">
+                    <span class="menu-icon">💡</span>
+                    <span class="hero-stat-number">MOTIVASI</span>
+                    <span class="hero-stat-label">Positive Mindset</span>
+                </a>
+            </div>
+            <div class="hero-stat">
+                <a href="identitas.html" class="hero-stat-link">
+                    <span class="menu-icon">🧬</span>
+                    <span class="hero-stat-number">IDENTITAS</span>
+                    <span class="hero-stat-label">Tentang saya</span>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="site-footer">
+    <p>Kontak Saya</p>
+
+    <div class="footer-links">
+        <a href="https://wa.me/6287743642275" target="_blank">
+            <img src="images/whatsappbg.png" alt="WhatsApp">
+            WhatsApp
+        </a>
+
+        <a href="https://www.instagram.com/arszprtma?igsh=bG8zejYwYjZmbWQz" target="_blank">
+            <img src="images/IG-removebg-preview.png" alt="Instagram">
+            Instagram
+        </a>
+
+        <a href="mailto:arezdito@gmail.com">
+            <img src="images/gmailbgg.png" alt="Gmail">
+            Gmail
+        </a>
+    </div>
+
+    <p style="margin-top:14px; font-size:12px; opacity:0.6;">
+        © 2026 Arez Pratama
+    </p>
+</footer>
+
+
+ 
+
+</body>
+</html>
